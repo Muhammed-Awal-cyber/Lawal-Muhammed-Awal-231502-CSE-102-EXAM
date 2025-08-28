@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Checkers</title>
+</head>
+<body>
+</head>
+<body>
+    <h2 style="align-items: center;">Validator of Password</h2>
+    <input type="password" id="password" placeholder="Enter password">
+    <button onclick="validatePassword()">Validate</button>
+    <div id="result"></div>
+    <script>
+        function validatePassword() {
+            var pwd = document.getElementById('password').value;
+            var result = document.getElementById('result');
+            var errors = [];
+            if (pwd.length < 8) {
+                errors.push('at least 8 characters');
+            }
+            if (!/[A-Z]/.test(pwd)) {
+                errors.push('an uppercase letter');
+            }
+            if (!/[a-z]/.test(pwd)) {
+                errors.push('a lowercase letter');
+            }
+            if (!/[0-9]/.test(pwd)) {
+                errors.push('a number');
+            }
+            if (errors.length === 0) {
+                result.textContent = 'Password is strong!';
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Password must contain: ' + errors.join(', ');
+                result.style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html> 
