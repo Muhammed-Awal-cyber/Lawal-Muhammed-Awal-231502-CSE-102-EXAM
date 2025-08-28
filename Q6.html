@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    
+</head>
+<body>
+    <div style="text-align: center; margin-top: 100px;">
+    <input type="number" id="score">
+    <button onclick="checkGrade()">Check Grade</button>
+    </div>        
+    <div id="errorMsg"></div>
+    <div id="result"></div>
+    <script>
+        function checkGrade() {
+            var newScore = parseFloat(document.getElementById('score').value);
+            var errorMsg = document.getElementById('errorMsg');
+            var result = document.getElementById('result');
+            if (isNaN(newScore) || newScore < 0 || newScore > 5) {
+                errorMsg.style.display = 'block';
+                result.textContent = '';
+                return;
+            } else {
+                errorMsg.style.display = 'none';
+            }
+            var grade = '';
+            if (newScore >= 0 && newScore < 1.5) {
+                grade = 'Fail';
+            } else if (newScore >= 1.50 && newScore < 2.49) {
+                grade = 'Third Class';
+            } else if (newScore >= 2.50 && newScore < 3.49) {
+                grade = 'Second Class Lower';
+            } else if (newScore >= 3.50 && newScore < 4.49) {
+                grade = 'Second Class Upper';
+            } else if (newScore >= 4.50 && newScore <= 5.0) {
+                grade = 'First Class';
+            } else {
+                grade = 'Invalid score';
+            }
+            result.textContent = 'Grade: ' + grade;
+        }
+    </script>
+</body>
+</html>

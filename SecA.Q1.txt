@@ -1,0 +1,32 @@
+Array: A collection of multiple values with the same data type in a single variable.
+
+Five Common Array Methods (with Examples):
+1. push(): Adds one or more elements to the end of an array.
+	Example:
+	let one = [1, 2, 3];
+	one.push(4);
+	
+
+2. pop(): Removes the last element from an array and returns it.
+	Example:
+	let two = [1, 2, 3];
+	let last = two.pop();
+	
+
+3. shift(): Removes the first element from an array and returns it.
+	Example:
+	let three = [1, 2, 3];
+	let first = three.shift();
+	
+
+4. unshift(): Adds one or more elements to the beginning of an array.
+	Example:
+	let four = [2, 3];
+	four.unshift(1);
+	
+
+5. splice(): Adds or removes elements from a specific position in an array.
+	Example:
+	let five = [1, 2, 3, 4];
+	five.splice(2, 1, 99);
+	

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+</head>
+<body>
+	<h2>Fibonacci</h2>
+	<input type="number" id="fibCount" min="1" placeholder="Enter n">
+	<button onclick="Numfib()">Generate</button>
+	<div id="output"></div>
+	<script>
+		function Numfib() {
+			var n = parseInt(document.getElementById('fibCount').value);
+			var output = document.getElementById('output');
+			if (isNaN(n) || n < 1) {
+				output.textContent = 'Please enter a valid positive number.';
+				return;
+			}
+			var fib = [];
+			for (var i = 0; i < n; i++) {
+				if (i === 0) fib.push(0);
+				else if (i === 1) fib.push(1);
+				else fib.push(fib[i-1] + fib[i-2]);
+			}
+			output.textContent = 'Numbers: ' + fib.join(', ');
+		}
+	</script>
+</body>
+</html>
